@@ -583,7 +583,10 @@ export const useCameraStore = defineStore('cameraStore', () => {
         solve,
         true,
         save,
-        targetName
+        targetName,
+        // A loop is a live view: the picture comes sooner without star detection. Saved images
+        // keep it, their file names carry the HFR.
+        isLooping.value && !save
       );
       if (reportBackendRefusal(started, 'components.backendErrors.captureStart')) {
         isLooping.value = false;

@@ -54,7 +54,8 @@ export default {
     solve = false,
     omitImage = false,
     save = false,
-    targetName = 'Snapshot'
+    targetName = 'Snapshot',
+    skipAnalysis = false
   ) {
     console.log('Zeit:', duration, 'Gain: ', gain);
     try {
@@ -67,6 +68,8 @@ export default {
           omitImage: omitImage,
           save: save,
           targetName: targetName,
+          // Backends that do not know this parameter ignore it and analyze the image as usual.
+          ...(skipAnalysis ? { skipAnalysis: true } : {}),
         },
       });
       return response.data;

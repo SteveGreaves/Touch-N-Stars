@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [App6.8.0-beta5] - 2026-12-11
+
+### Added
+
+- Camera: Looping pictures without saving them is now much faster with large cameras, for example to polar align by eye. The star analysis is skipped while looping; single pictures, saved pictures and sequences are still analyzed as before. It needs an updated Advanced API, without it looping works as before.
+
 ## [App6.8.0-beta4] - 2026-12-06
 
 ### Fixed
