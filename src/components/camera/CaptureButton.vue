@@ -9,84 +9,97 @@
     <!-- Close dropdown when clicking outside -->
     <div v-if="showDropdown" class="dropdown-backdrop" @click="showDropdown = false"></div>
     <!-- Capture / Cancel Combined Button -->
-    <button
-      class="relative shrink-0 rounded-full flex items-center justify-center shadow-md shadow-black border border-line-strong active:scale-[0.97] disabled:opacity-50 disabled:cursor-not-allowed disabled:active:scale-100 transition-all duration-150 ease-out"
-      :class="[
-        store.cameraInfo.IsExposing ? 'bg-status-danger' : 'bg-surface-3',
-        buttonSizeClasses,
-      ]"
-      @click="handleCaptureClick"
-      :data-haptic="store.cameraInfo.IsExposing ? 'medium' : 'light'"
-      :disabled="
-        (cameraStore.loading && !store.cameraInfo.IsExposing) || sequenceStore.sequenceRunning
-      "
-    >
-      <!-- Phase 1: Belichtungsfortschritt mit Server-Countdown -->
-      <template v-if="store.cameraInfo.IsExposing">
-        <svg class="absolute inset-0 w-full h-full" viewBox="0 0 36 36">
-          <path
-            class="text-white/30 fill-none stroke-current stroke-[2.8]"
-            d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
-          />
-          <path
-            class="fill-none stroke-white stroke-[2.8]"
-            :style="{ strokeDasharray: cameraStore.exposureProgress + ', 100' }"
-            d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
-          />
-        </svg>
-        <span :class="['text-white font-semibold z-10', progressTextClasses]">
-          {{ cameraStore.exposureCountdown }}s
-        </span>
-      </template>
-
-      <!-- Phase 2: Bild-Laden oder Idle -->
-      <template v-else>
-        <!-- Loading Image - Spinner -->
-        <template v-if="cameraStore.isLoadingImage">
-          <div :class="['loader', loaderSizeClasses]"></div>
-        </template>
-        <!-- Idle State - Kamera Icon -->
-        <template v-else>
-          <svg
-            :class="iconSizeClasses"
-            viewBox="0 0 72 72"
-            id="emoji"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <g id="color" />
-            <g id="line">
-              <circle
-                cx="36"
-                cy="36"
-                r="25"
-                fill="none"
-                stroke="#D1D5DB"
-                stroke-linejoin="round"
-                stroke-miterlimit="10"
-                stroke-width="2"
-              />
-              <circle cx="36" cy="36" r="10" fill="#D1D5DB" stroke="none" />
-            </g>
-            <g id="color-foreground">
-              <circle cx="36" cy="36" r="10" fill="#DC2626" stroke="none" />
-            </g>
+    <div class="flex flex-col items-center gap-1 shrink-0">
+      <label for="capture-button" :class="buttonLabelClasses">{{ captureLabel }}</label>
+      <button
+        id="capture-button"
+        :title="captureLabel"
+        class="relative shrink-0 rounded-full flex items-center justify-center shadow-md shadow-black border border-line-strong active:scale-[0.97] disabled:opacity-50 disabled:cursor-not-allowed disabled:active:scale-100 transition-all duration-150 ease-out"
+        :class="[
+          store.cameraInfo.IsExposing ? 'bg-status-danger' : 'bg-surface-3',
+          buttonSizeClasses,
+        ]"
+        @click="handleCaptureClick"
+        :data-haptic="store.cameraInfo.IsExposing ? 'medium' : 'light'"
+        :disabled="
+          (cameraStore.loading && !store.cameraInfo.IsExposing) || sequenceStore.sequenceRunning
+        "
+      >
+        <!-- Phase 1: Belichtungsfortschritt mit Server-Countdown -->
+        <template v-if="store.cameraInfo.IsExposing">
+          <svg class="absolute inset-0 w-full h-full" viewBox="0 0 36 36">
+            <path
+              class="text-white/30 fill-none stroke-current stroke-[2.8]"
+              d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
+            />
+            <path
+              class="fill-none stroke-white stroke-[2.8]"
+              :style="{ strokeDasharray: cameraStore.exposureProgress + ', 100' }"
+              d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
+            />
           </svg>
+          <span :class="['text-white font-semibold z-10', progressTextClasses]">
+            {{ cameraStore.exposureCountdown }}s
+          </span>
         </template>
-      </template>
-    </button>
 
-    <button
-      @click="toggleLooping"
-      :class="[
-        'shrink-0 rounded-full bg-surface-3 flex items-center justify-center shadow-md shadow-black border transition-colors duration-200',
-        cameraStore.isLooping
-          ? 'text-status-ok border-status-ok'
-          : 'text-content-muted border-line-strong',
-        buttonSizeClasses,
-      ]"
-    >
-      <ArrowPathIcon :class="smallIconSizeClasses" />
-    </button>
+        <!-- Phase 2: Bild-Laden oder Idle -->
+        <template v-else>
+          <!-- Loading Image - Spinner -->
+          <template v-if="cameraStore.isLoadingImage">
+            <div :class="['loader', loaderSizeClasses]"></div>
+          </template>
+          <!-- Idle State - Kamera Icon -->
+          <template v-else>
+            <svg
+              :class="iconSizeClasses"
+              viewBox="0 0 72 72"
+              id="emoji"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <g id="color" />
+              <g id="line">
+                <circle
+                  cx="36"
+                  cy="36"
+                  r="25"
+                  fill="none"
+                  stroke="#D1D5DB"
+                  stroke-linejoin="round"
+                  stroke-miterlimit="10"
+                  stroke-width="2"
+                />
+                <circle cx="36" cy="36" r="10" fill="#D1D5DB" stroke="none" />
+              </g>
+              <g id="color-foreground">
+                <circle cx="36" cy="36" r="10" fill="#DC2626" stroke="none" />
+              </g>
+            </svg>
+          </template>
+        </template>
+      </button>
+    </div>
+
+    <div class="flex flex-col items-center gap-1 shrink-0">
+      <label for="loop-button" :class="buttonLabelClasses">
+        {{ $t('components.guider.native.controls.loop') }}
+      </label>
+      <button
+        id="loop-button"
+        :title="$t('components.guider.native.controls.loop')"
+        :aria-pressed="cameraStore.isLooping"
+        @click="toggleLooping"
+        :class="[
+          'shrink-0 rounded-full bg-surface-3 flex items-center justify-center shadow-md shadow-black border transition-colors duration-200',
+          cameraStore.isLooping
+            ? 'text-status-ok border-status-ok'
+            : 'text-content-muted border-line-strong',
+          buttonSizeClasses,
+        ]"
+      >
+        <ArrowPathIcon :class="smallIconSizeClasses" />
+      </button>
+    </div>
 
     <!-- Exposure Time Input with Dropdown -->
     <div class="flex flex-col items-center gap-1 shrink-0">
@@ -176,8 +189,13 @@
       </div>
     </div>
 
-    <div class="shrink-0">
+    <div class="flex flex-col items-center gap-1 shrink-0">
+      <label for="camera-settings-button" :class="buttonLabelClasses">
+        {{ $t('components.camera.settings') }}
+      </label>
       <button
+        id="camera-settings-button"
+        :title="$t('components.camera.settings')"
         @click="openCameraSettings"
         :class="[
           'rounded-full bg-surface-3 flex items-center justify-center shadow-md shadow-black border border-line-strong transition-colors duration-200',
@@ -203,6 +221,7 @@
 
 <script setup>
 import { ref, computed, watch } from 'vue';
+import { useI18n } from 'vue-i18n';
 import apiService from '@/services/apiService';
 import { useCameraStore } from '@/store/cameraStore';
 import { useSettingsStore } from '@/store/settingsStore';
@@ -227,6 +246,7 @@ const cameraStore = useCameraStore();
 const settingsStore = useSettingsStore();
 const sequenceStore = useSequenceStore();
 const store = apiStore();
+const { t } = useI18n();
 const openSettings = ref(false);
 const showDropdown = ref(false);
 
@@ -243,6 +263,13 @@ watch(
 const quickTimes = [0.1, 0.2, 0.5, 1, 2, 3, 5];
 const commonTimes = [10, 15, 20, 30, 45, 60, 90, 120];
 const longTimes = [180, 240, 300, 480, 600, 900];
+
+// The capture button aborts while an exposure is running
+const captureLabel = computed(() =>
+  store.cameraInfo.IsExposing
+    ? t('components.guider.native.controls.stop')
+    : t('components.sequence.simple.start')
+);
 
 // Functions
 const handleCaptureClick = () => {
@@ -293,7 +320,7 @@ const { isLandscape } = useOrientation();
 // Container positioning classes
 const containerClasses = computed(() => ({
   // Portrait mode - bottom center
-  'right-1/2 translate-x-1/2 flex-row': !isLandscape.value,
+  'right-1/2 translate-x-1/2 flex-row w-max': !isLandscape.value,
   // Landscape mode - left side vertical (changed from right to left)
   'top-1/2 -translate-y-1/2 flex-col': isLandscape.value,
 }));
@@ -303,7 +330,7 @@ const gapClasses = computed(() => {
   if (isLandscape.value) {
     return 'gap-3'; // All landscape devices
   }
-  return 'gap-4'; // Portrait mode
+  return 'gap-2 sm:gap-4'; // Portrait mode - tighter on phones, the labels need the width
 });
 
 // Container dynamic styles.
@@ -385,6 +412,9 @@ const dropdownClasses = computed(() => {
   }
   return 'bottom-full mb-2 right-0 w-44'; // Above input in portrait (changed from top-full)
 });
+
+// Captions of the round buttons
+const buttonLabelClasses = 'text-xs text-content-muted text-center whitespace-nowrap';
 
 // Label classes
 const labelClasses = computed(() => {
